@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="quest">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A self-paced skill map for mathematics, physics, and programming.">
+  <meta name="color-scheme" content="dark light">
+  <title>Learning Atlas</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#atlas">Skip to the skill map</a>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">✥</span> Learning Atlas</a>
+    <div class="top-actions">
+      <div class="progress" aria-label="Curriculum progress">
+        <span id="progress-text"></span>
+        <progress id="progress" value="0" max="1" aria-labelledby="progress-text"></progress>
+      </div>
+      <label class="theme-label" for="theme"><span aria-hidden="true">◐</span><span class="theme-caption">Theme</span></label>
+      <select id="theme"><option value="quest">Skill Quest</option><option value="stars">Constellation Academy</option><option value="metro">Knowledge Metro</option></select>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p id="theme-name" class="eyebrow"></p>
+        <h1 id="hero-title"></h1>
+        <p class="hero-copy">A self-paced curriculum for math, physics, and programming. Follow the connections and build something with what you learn.</p>
+        <a class="hero-action" href="#atlas">Explore the skill map</a>
+      </div>
+    </section>
+    <section id="atlas" class="workspace" aria-labelledby="map-title">
+      <div class="workspace-head">
+        <div>
+          <h2 id="map-title">The skill map</h2>
+          <p>Pick a skill to see what it needs and what it unlocks.</p>
+        </div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a skill" aria-label="Find a skill"></label>
+      </div>
+      <div class="goalbar">
+        <label for="goal">Plan a route</label>
+        <select id="goal"><option value="">Choose a goal</option></select>
+        <button id="clear-goal" type="button" hidden>Clear route</button>
+        <span id="route-status" aria-live="polite"></span>
+      </div>
+      <div class="workspace-grid">
+        <div class="map-panel">
+          <div class="toolbar">
+            <div id="filters" class="filters" role="group" aria-label="Filter by subject"></div>
+            <div class="zoom" role="group" aria-label="Map zoom">
+              <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+              <button id="zoom-fit" type="button" aria-label="Fit full map">Fit</button>
+              <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+          <div id="map" class="map" role="region" aria-label="Scrollable prerequisite map" tabindex="0">
+            <div id="map-space">
+              <div id="map-world">
+                <canvas id="connections" aria-hidden="true"></canvas>
+                <div id="map-labels" aria-hidden="true"></div>
+                <div id="nodes"></div>
+              </div>
+            </div>
+            <p id="empty-map" hidden>No skills match these filters.</p>
+          </div>
+          <div class="legend">
+            <span><i class="ready-key"></i> Ready</span><span><i class="locked-key"></i> Prerequisites ahead</span><span><i class="mastered-key">✓</i> Mastered</span><span><i class="bridge-key"></i> Across subjects</span>
+            <span class="map-hint">Scroll or drag to explore</span>
+          </div>
+        </div>
+        <aside id="detail" class="detail" aria-label="Selected skill"></aside>
+      </div>
+      <p id="announcement" class="sr-only" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer>Learning Atlas <span>Progress is saved in this browser.</span></footer>
+  <noscript>Enable JavaScript to explore the curriculum and save progress.</noscript>
+</body>
+</html>
